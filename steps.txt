@@ -1,0 +1,51 @@
+This is spring-ai-monitoring application. In this application we build 2 rest api which one is simple user api and another is spring-ai api using OpeanAI module.
+So i have 2 rest api and i want monitor this application health,metrics by using rometheus-grafana.
+
+=> Two rest api: localhost:2321/api/v1/user and localhost:2321/api/v1/ai
+
+=>4 steps must follow: actuator,micrometer,prometheus,grafana
+
+=>when our application run, by use of actuator we get 12 endpoints(metrics,health..etc), but prometheuse endpoint by default not come..for that we have
+add another dependency i.e micrometer-registry-prometheus. This dependency provide /actuator/prometheus endpont..
+
+=>Now prometheus software will use this /actuator/prometheus endpoint and try to store all the metrics then grafana visualize it..
+
+=>Promethes-grafana i will install inside docker becoz of memory issue...
+
+<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-starter-model-openai</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
+		
+=>Lets install prometheus-grafana inside docker....i am using docker-compose file..Build docker compose file and prometheus.yml file then run below code..
+
+PS C:\project\LCWD\spring-ai-series\spring-ai-monitoring>
+
+PS C:\project\LCWD\spring-ai-series\spring-ai-monitoring> docker compose up -d
+[+] up 16/16
+ ✔ Image grafana/grafana                       Pulled                                                              40.2s
+ ✔ Network spring-ai-monitoring_default        Created                                                             0.0s
+ ✔ Volume spring-ai-monitoring_grafana-storage Created                                                             0.0s
+ ✔ Container spring-ai-monitoring-prometheus   Created                                                             1.1s
+ ✔ Container spring-ai-monitoring-grafana      Created                                                             0.1s
+PS C:\project\LCWD\spring-ai-series\spring-ai-monitoring> 
+
+PS C:\project\LCWD\spring-ai-series\spring-ai-monitoring> docker ps
+CONTAINER ID   IMAGE             COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+567b190ca413   grafana/grafana   "/run.sh"                46 minutes ago   Up 46 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   spring-ai-monitoring-grafana
+6470f2efdc50   prom/prometheus   "/bin/prometheus --c…"   46 minutes ago   Up 46 minutes   0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp   spring-ai-monitoring-prometheus
+PS C:\project\LCWD\spring-ai-series\spring-ai-monitoring>
+
+ Access Grafana in browser: http://localhost:3000/
+ Access Prometheus in browser: http://localhost:9090
+ 
+ In prometheus http_server_requests_seconds_count and execute and also check inside in grafana
+		
