@@ -11,7 +11,7 @@ services:
     image: grafana/grafana
     container_name: spring-ai-monitoring-grafana
     ports:
-      - "3000:3000"
+      - "3000:3001"
     depends_on:
       - prometheus
     volumes:
